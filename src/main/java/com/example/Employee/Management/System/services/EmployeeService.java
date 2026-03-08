@@ -1,5 +1,6 @@
 package com.example.Employee.Management.System.services;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +26,18 @@ public class EmployeeService {
             throw new EmployeeAlreadyExistsException("Employee with email " + employee.getEmail() + " already exists");
         }
         return employeeRepository.save(employee);
+    }
+
+    // Add multiple employees at once for testing
+    public List<Employee> createEmployees(List<Employee> employees) {
+        for (Employee employee : employees) {
+            Optional<Employee> existingEmployee = employeeRepository.findByEmail(employee.getEmail());
+            if (existingEmployee.isPresent()) {
+                throw new EmployeeAlreadyExistsException(
+                        "Employee with email " + employee.getEmail() + " already exists");
+            }
+        }
+        return employeeRepository.saveAll(employees);
     }
 
     // Update Employee

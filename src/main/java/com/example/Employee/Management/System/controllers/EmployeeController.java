@@ -1,6 +1,7 @@
 package com.example.Employee.Management.System.controllers;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,6 +42,20 @@ public class EmployeeController {
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("message", "Employee created successfully");
         response.put("data", savedEmployee);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    //Add multiple employees at once - temporary api for testing
+    @PostMapping("/add-multiple")
+    public ResponseEntity<Map<String, Object>> createMultipleEmployees(
+            @Valid @RequestBody List<Employee> employees) {
+        List<Employee> savedEmployees = employeeService.createEmployees(employees);
+
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("message", "Employees created successfully");
+        response.put("count", savedEmployees.size());
+        response.put("data", savedEmployees);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
